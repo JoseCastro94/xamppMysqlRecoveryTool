@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <!-- Genera una aplicación de escritorio de Windows sin consola. -->
+    <OutputType>WinExe</OutputType>
+    <!-- Apunta a .NET 8 para Windows y habilita el framework de escritorio. -->
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <!-- Incluye Windows Forms en la compilación. -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <!-- Activa las comprobaciones de referencias anulables y los using implícitos. -->
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Define el nombre del ejecutable distribuible y el espacio de nombres raíz. -->
+    <AssemblyName>ReparadorXampp</AssemblyName>
+    <RootNamespace>XamppMysqlRecoveryTool</RootNamespace>
+    <!-- Mantiene la versión mostrada por la aplicación. -->
+    <Version>1.0.0</Version>
+    <!-- Incorpora el icono de la aplicación al ejecutable de Windows. -->
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
+    <!-- Publica para Windows x64; evita tener que indicar el RID en cada comando. -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <!-- Incluye el runtime de .NET para que el equipo de destino no lo instale. -->
+    <SelfContained>true</SelfContained>
+    <!-- Empaqueta la aplicación y sus ensamblados administrados en un solo archivo. -->
+    <PublishSingleFile>true</PublishSingleFile>
+    <!-- Incluye las bibliotecas nativas en el paquete único y las extrae al ejecutarlo. -->
+    <IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
+    <!-- Evita generar un archivo PDB externo en la publicación. -->
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Serilog" Version="4.3.0" />
+    <PackageReference Include="Serilog.Sinks.File" Version="6.0.0" />
+  </ItemGroup>
+</Project>
